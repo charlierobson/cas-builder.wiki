@@ -1,17 +1,19 @@
 FROG.CAS
 http://www.classiccmp.org/cpmarchives/trs80/Software/Model%201/F/Frogger%20(1983)(Sega)%5bCAS%5d.zip
 
-* Load: $3C00 Length: 256
-* Load: $3D00 Length: 256
-* Load: $3E00 Length: 256
-* Load: $3F00 Length: 256
-  * Loads the splash screen
-* Load: $7F9C Length: 100
-  * Loads the loader
-* Load: $41E2 Length: 3
-  * This puts the exec address of the loader in $41e2, which auto-runs it
+First 6 blocks are standard system file format fare:
 
-The remainder of the file is a series of consecutive blocks of $3e bytes, so sized because of timing. The splash screen features a 'time remaining' countdown which is updated after every block loads.
+* $3C00 Length: 256
+* $3D00 Length: 256
+* $3E00 Length: 256
+* $3F00 Length: 256
+  * Loads the splash screen
+* $7F9C Length: 100
+  * Loads the loader
+* $41E2 Length: 3
+  * This puts the exec address of the loader in $41e2, which is auto-run upon return to the system command handler
+
+The remainder of the file is a series of consecutive blocks of $3e bytes, so sized because timing. The splash screen features a 'time remaining' countdown which is updated after every block loads.
 
 Each block has a checksum, but no other header information.
 
